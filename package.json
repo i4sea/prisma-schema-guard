@@ -1,0 +1,93 @@
+{
+  "name": "prisma-schema-guard",
+  "version": "0.1.0",
+  "description": "Validate your Prisma schema against a live PostgreSQL database at runtime",
+  "type": "module",
+  "license": "MIT",
+  "author": "i4sea",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/i4sea/prisma-schema-guard.git"
+  },
+  "homepage": "https://github.com/i4sea/prisma-schema-guard#readme",
+  "bugs": {
+    "url": "https://github.com/i4sea/prisma-schema-guard/issues"
+  },
+  "keywords": [
+    "prisma",
+    "postgresql",
+    "schema",
+    "validation",
+    "drift",
+    "database",
+    "nestjs"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./nestjs": {
+      "types": "./dist/nestjs/index.d.ts",
+      "import": "./dist/nestjs/index.js",
+      "require": "./dist/nestjs/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "prisma-schema-guard": "./bin/prisma-schema-guard.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "pnpm build && pnpm type-check && pnpm test"
+  },
+  "peerDependencies": {
+    "pg": ">=8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    },
+    "@nestjs/core": {
+      "optional": true
+    },
+    "chokidar": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nestjs/common": "^11.1.17",
+    "@nestjs/core": "^11.1.17",
+    "@types/minimist": "^1.2.5",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "eslint": "^9.0.0",
+    "minimist": "^1.2.8",
+    "pg": "^8.13.0",
+    "picocolors": "^1.1.0",
+    "reflect-metadata": "^0.2.2",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

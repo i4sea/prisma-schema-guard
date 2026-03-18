@@ -1,0 +1,41 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Station {
+  id          Int      @id @map("estacao_cod")
+  description String   @map("est_descricao") @db.VarChar(200)
+  active      Boolean? @map("est_ativo")
+
+  regions StationRegion[]
+
+  @@map("pre_estacao")
+  @@schema("public")
+}
+
+model StationRegion {
+  regionId  Int      @map("regiao_cod")
+  stationId Int      @map("estacao_cod")
+  latitude  Decimal? @map("esr_latitude")
+  longitude Decimal? @map("esr_longitude")
+  depth     Decimal? @map("esr_profundidade_homologada")
+  isMain    Boolean? @map("esr_principal")
+
+  station Station @relation(fields: [stationId], references: [id])
+
+  @@id([regionId, stationId])
+  @@map("pre_estacao_regiao")
+  @@schema("public")
+}
+
+model Location {
+  id              Int      @id @default(dbgenerated()) @map("localidade_cod")
+  name            String   @map("loc_nome")
+  coordinatesType String   @map("loc_coordenadas_tipo")
+  coordinates     Json     @map("loc_coordenadas")
+  companyId       Int      @map("empresa_cod")
+
+  @@map("pre_localidade")
+  @@schema("public")
+}

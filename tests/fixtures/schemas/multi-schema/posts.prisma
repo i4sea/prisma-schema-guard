@@ -1,0 +1,8 @@
+model Post {
+  id      Int    @id @default(autoincrement())
+  title   String
+  userId  Int    @map("user_id")
+
+  @@map("posts")
+  @@schema("public")
+}
